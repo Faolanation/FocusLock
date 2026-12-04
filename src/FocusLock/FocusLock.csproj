@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>FocusLock</AssemblyName>
+    <Product>FocusLock</Product>
+    <Description>专注计时与本地白名单</Description>
+    <Version>1.2.2</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>FocusLock.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Chrome\*" LogicalName="ChromeFiles.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="FocusLock.Checks" />
+  </ItemGroup>
+</Project>

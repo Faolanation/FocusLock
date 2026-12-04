@@ -1,0 +1,97 @@
+<Window x:Class="FocusLock.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="FocusLock" Width="912" Height="624" MinWidth="690" MinHeight="485"
+    Style="{StaticResource {x:Type Window}}" WindowStartupLocation="CenterScreen" Closing="WindowClosing" Closed="WindowClosed">
+    <Window.Resources>
+        <DataTemplate x:Key="RuleRow">
+            <Border BorderBrush="{StaticResource Rule}" BorderThickness="0,0,0,1" Padding="0,10">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,8,0" ToolTip="{Binding Detail}">
+                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Detail}" FontSize="11" Foreground="{StaticResource Quiet}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="{Binding Action}" Tag="{Binding Value}" Click="RuleClick" VerticalAlignment="Center" Padding="10,3" MinHeight="28"
+                            AutomationProperties.Name="{Binding AccessibleAction}"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Background="{StaticResource Paper}">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="288"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Background="{StaticResource Ink}" Padding="26,26,26,23">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                    <Path Width="21" Height="25" Stretch="Uniform" Fill="{StaticResource OnDark}" Margin="0,0,11,2"
+                          Data="M 5,11 L 5,8 A 7,7 0 0 1 19,8 L 19,11 L 22,11 L 22,27 L 2,27 L 2,11 Z M 8,11 L 16,11 L 16,8 A 4,4 0 0 0 8,8 Z M 11,14 L 11,20 L 16,22 L 17,20 L 13,18 L 13,14 Z"/>
+                    <TextBlock Text="FocusLock" FontFamily="{StaticResource DisplayFace}" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource OnDark}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource SoftDark}" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                        <TextBlock x:Name="StateLabel" Text="准备专注" FontSize="13" Foreground="{StaticResource SoftDark}"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ClockText" Text="25:00" Margin="0,7,0,0" FontFamily="{StaticResource DisplayFace}" FontWeight="SemiBold"
+                               FontSize="76" TextOptions.TextFormattingMode="Ideal" Foreground="{StaticResource OnDark}"
+                               Typography.NumeralAlignment="Tabular" AutomationProperties.Name="专注计时"/>
+                    <TextBlock x:Name="TimeCaption" Foreground="{StaticResource SoftDark}" FontSize="12" Margin="1,0,0,12"/>
+                    <ProgressBar x:Name="TimeProgress" Height="4" Maximum="1" BorderThickness="0" Foreground="{StaticResource Accent}" Background="#47584D" Visibility="Collapsed"/>
+                    <StackPanel x:Name="DurationControls" Margin="0,12,0,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBox x:Name="MinutesBox" Width="66" Text="25" MaxLength="4" Padding="7,3" HorizontalContentAlignment="Center"
+                                     AutomationProperties.Name="自定义专注分钟" TextChanged="DurationChanged"/>
+                            <TextBlock Text="分钟" Foreground="{StaticResource OnDark}" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <UniformGrid Rows="1" Columns="3" Margin="0,9,0,0">
+                            <Button x:Name="ShortPreset" Content="25 分" Tag="25" Style="{StaticResource DarkButton}" Margin="0,0,5,0" Click="PresetClick"/>
+                            <Button x:Name="MidPreset" Content="50 分" Tag="50" Style="{StaticResource DarkButton}" Margin="0,0,5,0" Click="PresetClick"/>
+                            <Button x:Name="LongPreset" Content="90 分" Tag="90" Style="{StaticResource DarkButton}" Click="PresetClick"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="2">
+                    <TextBlock x:Name="SidebarNote" Text="开始后，本轮白名单将锁定。" Foreground="{StaticResource SoftDark}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <Button x:Name="BreakAction" Style="{StaticResource DarkButton}" Content="活动休息…" Visibility="Collapsed" Margin="0,0,0,7" Click="BreakClick"/>
+                    <Button x:Name="MainAction" Style="{StaticResource Primary}" Content="开始专注" Click="MainActionClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Column="1" Margin="30,24,30,20">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border BorderBrush="{StaticResource Rule}" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="RulesTab" Style="{StaticResource TabButton}" Content="白名单" Click="RulesClick" Margin="0,0,22,0"/>
+                    <Button x:Name="HistoryTab" Style="{StaticResource TabButton}" Content="专注记录" Click="HistoryClick"/>
+                </StackPanel>
+            </Border>
+            <ScrollViewer x:Name="RulePane" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,22,5,0">
+                    <DockPanel LastChildFill="True">
+                        <Button x:Name="AddSite" DockPanel.Dock="Right" Content="添加网页" Click="AddSiteClick" VerticalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource Heading}" Text="网页"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,10">
+                        <Button x:Name="SetupChrome" DockPanel.Dock="Right" Content="连接 Chrome" Click="SetupChromeClick" Padding="8,3" MinHeight="27"/>
+                        <TextBlock x:Name="WebHint" Style="{StaticResource Hint}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,6,0"/>
+                    </DockPanel>
+                    <TextBlock x:Name="SiteEmpty" Style="{StaticResource Hint}" Text="尚未添加网页" Margin="0,6,0,7"/>
+                    <ItemsControl x:Name="SiteRows" ItemTemplate="{StaticResource RuleRow}"/>
+                    <DockPanel LastChildFill="True" Margin="0,22,0,0">
+                        <Button x:Name="AddApp" DockPanel.Dock="Right" Content="添加应用" Click="AddAppClick" VerticalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource Heading}" Text="应用"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,5,0,10" Text="这些应用可以照常切换，其他普通应用的窗口将暂时隐藏。"/>
+                    <TextBlock x:Name="AppEmpty" Style="{StaticResource Hint}" Text="尚未添加应用" Margin="0,6,0,7"/>
+                    <ItemsControl x:Name="AppRows" ItemTemplate="{StaticResource RuleRow}"/>
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel x:Name="BreakPane" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,0,12,16">
+                <TextBlock x:Name="BreakHeading" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="BreakDescription" Margin="0,10,0,0" Foreground="{StaticResource Quiet}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <ScrollViewer x:Name="HistoryPane" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel x:Name="HistoryStack" Margin="0,22,5,0"/>
+            </ScrollViewer>
+            <TextBlock x:Name="Feedback" Grid.Row="2" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </Grid>
+    </Grid>
+</Window>

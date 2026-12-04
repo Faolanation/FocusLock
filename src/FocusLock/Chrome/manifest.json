@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "FocusLock · Chrome 网页白名单",
+  "version": "1.2.2",
+  "minimum_chrome_version": "120",
+  "description": "在本机 FocusLock 专注期间限制网页，保留当前 Chrome 的标签页与登录状态。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtL4+Yp+wRPh62sYH7DvINdIsIEtGKjEtob9utpcVakhZtcPluUwmYo2RP6ep3cUiPrnnWpWe4nMIYwomL1EFgwIb2WBFpuV18WtneFCRiEnnopgd3Y8Z1AwXCGGZAcuw7XDT2ICxFJJG8EsT+muBLn86+yd8svIQgNRzfw4Cl5E0/USMK9Q97EkwM1jPUsaXRB6bpXwW7qhfBfgH5Z43NSSeHm6RUXAAR8Xv/rU16ED0oWSUB4Hv56WKQv+a4fapj22jka3SK4CDkE8Asxc3PCTWSReppyLZUeLI3uZpg4lVVuud/MoJOcqxeYiLtqAZMoOlr2wu/JQx+sksbGDVvQIDAQAB",
+  "permissions": ["alarms", "declarativeNetRequest", "nativeMessaging", "tabs", "webNavigation"],
+  "background": { "service_worker": "worker.js" },
+  "incognito": "not_allowed",
+  "icons": { "128": "icon.png" },
+  "action": { "default_title": "连接 FocusLock", "default_icon": "icon.png" }
+}

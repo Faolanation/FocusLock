@@ -1,0 +1,7 @@
+:root {color-scheme:light;font:16px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#183228;background:#f3f2ea}
+body {margin:0} main {max-width:40rem;margin:clamp(3rem,13vh,9rem) auto;padding:0 2rem}
+.brand {display:flex;align-items:center;gap:.65rem;font-size:1.1rem;font-weight:650}.brand img {width:1.6rem;height:1.6rem}
+h1 {font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;letter-spacing:-.04em;margin:2.2rem 0 1rem}
+p {color:#53655c;max-width:34rem} nav {display:grid;margin-top:2rem;border-top:1px solid #bec7bd}
+nav a,nav span {color:inherit;overflow-wrap:anywhere;padding:.8rem .1rem;border-bottom:1px solid #cdd4ca}
+nav a:hover,nav a:focus-visible {color:#286442;background:#e4ebdf}
